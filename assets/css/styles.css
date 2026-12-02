@@ -637,3 +637,7 @@ body[data-page="reclutamiento"] .step { background: #fff; border-color: rgba(201
 .next-list span { color: var(--fg-muted); font-size: .96rem; }
 .protocol-wrap .display, .quote .display { font-size: clamp(1.9rem, 3.6vw, 3rem); }
 .quote .display.d-md { font-size: clamp(1.5rem, 2.8vw, 2.3rem); }
+.recruit .sig { color: var(--navy); text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; text-decoration-color: rgba(10,28,51,.35); }
+.recruit .soft { color: var(--navy-3); }
+.recruit.cta .tag { color: var(--navy); }
+.recruit.cta .bg-word { color: rgba(10,28,51,.05); }

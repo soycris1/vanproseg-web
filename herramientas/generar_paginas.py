@@ -22,7 +22,7 @@ def head(title, desc, page, wa=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=6">
+<link rel="stylesheet" href="assets/css/styles.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="{page}"{wa_attr}>
@@ -32,8 +32,8 @@ def head(title, desc, page, wa=None):
 
 TAIL = """</main>
 <footer id="site-footer"></footer>
-<script src="assets/js/config.js?v=6"></script>
-<script src="assets/js/main.js?v=6"></script>
+<script src="assets/js/config.js?v=7"></script>
+<script src="assets/js/main.js?v=7"></script>
 </body>
 </html>
 """
@@ -147,7 +147,7 @@ def channels():
 </div>"""
 
 def cta_band():
-    return f"""<section class="recruit cta dark">
+    return f"""<section class="recruit cta">
   <span class="bg-word" aria-hidden="true">Cotiza</span>
   <div class="wrap recruit-grid">
     <div class="rv"><span class="tag">Siguiente paso</span><h2 class="display d-lg" style="margin:18px 0 20px">Hablemos de <span class="soft">tu</span> <span class="sig">seguridad</span></h2>
