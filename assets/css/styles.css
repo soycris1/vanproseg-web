@@ -576,3 +576,64 @@ body { overflow-x: clip; }
 /* Fotos */
 .hero-media .ph img { object-position: 50% 30%; }
 .svc .ph img, .scard .ph img { object-position: 50% 45%; }
+
+/* ===== v5: secciones más compactas ===== */
+.sec { padding-block: clamp(52px, 7vw, 96px); }
+.sec-head { margin-bottom: clamp(26px, 3.5vw, 44px); gap: 14px; }
+@media (min-width: 960px) { .sec-head.split { align-items: end; } }
+.hero { padding-top: calc(var(--header-h) + clamp(24px, 4vw, 56px)); }
+.hero-body { padding-bottom: clamp(28px, 4vw, 48px); gap: 28px; }
+.hero-services { padding-bottom: clamp(32px, 4vw, 56px); }
+.phero { padding: calc(var(--header-h) + clamp(24px, 4vw, 56px)) 0 clamp(36px, 5vw, 64px); }
+.phero .crumb { margin-bottom: 18px; }
+.phero h1 { margin-bottom: 16px; }
+.recruit { padding-block: clamp(48px, 6vw, 84px); }
+.stack { gap: 18px; }
+.quote { gap: 36px; }
+.channels { margin-top: 22px; }
+.channel { padding: 14px 0; }
+.map-wrap { gap: 28px; }
+
+/* Pasos y tarjetas */
+.steps4, .cards3 { display: grid; gap: 14px; }
+@media (min-width: 700px) { .steps4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .steps4 { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 900px) { .cards3 { grid-template-columns: repeat(3, 1fr); } }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+.sec.white .step, .sec:not(.alt) .step { background: #fff; }
+.step .n { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--gold-hi); color: var(--navy); font-weight: 800; font-family: var(--f-display); }
+.step .s-ic { width: 44px; height: 44px; padding: 10px; border-radius: 12px; background: rgba(228,180,28,.18); color: var(--brass); }
+.step h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.15rem; margin: 14px 0 6px; }
+.step p { margin: 0; color: var(--fg-muted); font-size: .97rem; }
+.step ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+.step li { display: grid; grid-template-columns: 14px 1fr; gap: 10px; font-size: .96rem; color: var(--fg); }
+.step li::before { content: ""; width: 7px; height: 7px; margin-top: 9px; background: var(--gold); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.mini-h { font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; margin: clamp(30px, 4vw, 44px) 0 16px; color: var(--fg-strong); }
+.values .step { background: var(--navy); border-color: var(--navy); }
+.values .step h3 { color: #fff; }
+.values .step p { color: #C6D1E0; }
+.values .step .s-ic { background: rgba(228,180,28,.16); color: var(--gold-hi); }
+
+/* Vacantes compactas */
+.jobs.compact .job { padding: 14px 0; }
+.jobs.compact .job h3 { font-size: clamp(1.08rem, 1.8vw, 1.3rem); }
+.jobs.compact .job .mono { margin-top: 4px; }
+@media (min-width: 960px) { .vac-grid { grid-template-columns: .85fr 1.15fr; gap: 48px; align-items: center; } .vac-media { position: static; } }
+
+/* Reclutamiento con color propio */
+body[data-page="reclutamiento"] .phero { background: #F6E3A6; border-bottom-color: rgba(10,28,51,.1); }
+body[data-page="reclutamiento"] .phero::after { background: linear-gradient(90deg, rgba(246,227,166,.97) 35%, rgba(246,227,166,.55)); }
+body[data-page="reclutamiento"] .phero .tag, body[data-page="reclutamiento"] .phero .crumb { color: var(--navy); }
+body[data-page="reclutamiento"] .sec.alt { background: #FBF3DA; }
+body[data-page="reclutamiento"] .sec:not(.alt) { background: #FFFBF0; }
+body[data-page="reclutamiento"] .step { background: #fff; border-color: rgba(201,154,46,.25); }
+.contact-card { padding: 22px 24px 8px; }
+.contact-card .channels { margin-top: 10px; }
+.contact-card .channel:last-child { border-bottom: 0; }
+.next-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 14px; }
+.next-list li { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.next-list .icon { flex: none; width: 40px; height: 40px; padding: 9px; border-radius: 10px; background: rgba(228,180,28,.18); color: var(--brass); }
+.next-list b { display: block; color: var(--fg-strong); }
+.next-list span { color: var(--fg-muted); font-size: .96rem; }
+.protocol-wrap .display, .quote .display { font-size: clamp(1.9rem, 3.6vw, 3rem); }
+.quote .display.d-md { font-size: clamp(1.5rem, 2.8vw, 2.3rem); }

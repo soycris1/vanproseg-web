@@ -22,7 +22,7 @@ def head(title, desc, page, wa=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=5">
+<link rel="stylesheet" href="assets/css/styles.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="{page}"{wa_attr}>
@@ -32,8 +32,8 @@ def head(title, desc, page, wa=None):
 
 TAIL = """</main>
 <footer id="site-footer"></footer>
-<script src="assets/js/config.js?v=5"></script>
-<script src="assets/js/main.js?v=5"></script>
+<script src="assets/js/config.js?v=6"></script>
+<script src="assets/js/main.js?v=6"></script>
 </body>
 </html>
 """
@@ -53,14 +53,21 @@ def faq(items):
         f'<details class="rv"><summary><span class="mono">{i+1:02d}</span><span>{q}</span><span class="pm"><i data-icon="plus"></i></span></summary><div class="ans"><p>{a}</p></div></details>'
         for i, (q, a) in enumerate(items)) + "</div>"
 
+def steps(items):
+    return '<div class="steps4" data-stagger="90">' + "".join(f'<div class="step rv"><span class="n">{i+1}</span><h3>{t}</h3><p>{d}</p></div>' for i,(t,d) in enumerate(items)) + '</div>'
+
+def cards(items, cls="cards3"):
+    return f'<div class="{cls}" data-stagger="90">' + "".join(f'<div class="step rv"><i data-icon="{ic}" class="s-ic"></i><h3>{t}</h3>{body}</div>' for ic,t,body in items) + '</div>'
+
 def ph(name, alt, cls=""):
     lazy = '' if "tall" in cls else ' loading="lazy"'
     return f'<figure class="ph {cls}"><img src="assets/img/fotos/{name}.jpg" alt="{alt}"{lazy} width="1600" height="1000"></figure>'
 
-def phero(crumb, tag, title, lead, buttons=True, extra="", img=None):
+def phero(crumb, tag, title, lead, buttons=True, extra="", img=None, media_html=None):
     b = f'<div class="btn-row rv" style="--d:220ms">{btn("Solicitar cotización", icon="clipboard")}{wa_btn()}</div>' if buttons else ""
     media = f'<div class="phero-media rv" style="--d:200ms">{ph(img[0], img[1])}</div>' if img else ""
-    return f"""<section class="phero{' has-media' if img else ''}">
+    if media_html: media = f'<div class="phero-media rv" style="--d:200ms">{media_html}</div>'
+    return f"""<section class="phero{' has-media' if (img or media_html) else ''}">
   <canvas class="topo" aria-hidden="true"></canvas>
   <div class="wrap">
    <div class="phero-copy">
@@ -245,19 +252,9 @@ index = head("VANPROSEG | Seguridad privada: guardias, escoltas y custodia",
 </section>
 
 <section class="sec">
-  <div class="wrap protocol-wrap">
-    <div class="sticky">
-      <span class="tag rv">Cómo trabajamos</span>
-      <h2 class="display d-lg rv" style="margin:18px 0 26px">De la llamada al servicio en 4 pasos</h2>
-      <div class="rv">{btn("Solicitar cotización", icon="clipboard")}</div>
-    </div>
-    <div class="protocol">
-      <div class="rail"><i></i></div>
-      <div class="phase"><span class="node">1</span><div><h3>Diagnóstico</h3><p>Revisamos tu lugar o ruta e identificamos riesgos.</p></div></div>
-      <div class="phase"><span class="node">2</span><div><h3>Propuesta</h3><p>Plan por escrito con elementos, horarios y costo.</p></div></div>
-      <div class="phase"><span class="node">3</span><div><h3>Arranque</h3><p>Asignamos personal y un supervisor acompaña el inicio.</p></div></div>
-      <div class="phase"><span class="node">4</span><div><h3>Seguimiento</h3><p>Visitas, reportes y ajustes cuando se necesiten.</p></div></div>
-    </div>
+  <div class="wrap">
+    <div class="sec-head split"><div><span class="tag rv">Cómo trabajamos</span><h2 class="display d-lg rv" style="margin-top:16px">De la llamada al servicio en 4 pasos</h2></div><div class="rv" style="justify-self:end">{btn("Solicitar cotización", icon="clipboard")}</div></div>
+    {steps([("Diagnóstico","Revisamos tu lugar o ruta e identificamos riesgos."),("Propuesta","Plan por escrito con elementos, horarios y costo."),("Arranque","Asignamos personal y un supervisor acompaña el inicio."),("Seguimiento","Visitas, reportes y ajustes cuando se necesiten.")])}
   </div>
 </section>
 
@@ -311,11 +308,7 @@ servicios = head("Servicios de seguridad privada | VANPROSEG", "Guardias de segu
 <section class="sec alt">
   <div class="wrap">
     <div class="sec-head"><span class="tag rv">Incluido siempre</span><h2 class="display d-md rv">Lo que nunca falta</h2></div>
-    <div class="pillars" style="margin-top:0" data-stagger="120">
-      <div class="pillar rv"><span class="mono">Selección</span><h3>Personal evaluado</h3><p>Control de confianza, antecedentes y referencias.</p></div>
-      <div class="pillar rv"><span class="mono">Supervisión</span><h3>Coordinador asignado</h3><p>Un contacto directo y visitas de supervisión.</p></div>
-      <div class="pillar rv"><span class="mono">Reporte</span><h3>Bitácoras</h3><p>Informes periódicos de cada servicio.</p></div>
-    </div>
+    {cards([("shield-check","Personal evaluado","<p>Control de confianza, antecedentes y referencias.</p>"),("eye","Coordinador asignado","<p>Un contacto directo y visitas de supervisión.</p>"),("file","Bitácoras y reportes","<p>Informes periódicos de cada servicio.</p>")])}
   </div>
 </section>
 """ + cta_band() + TAIL
@@ -371,24 +364,13 @@ for key, s in SERV.items():
 
 # ======================= NOSOTROS =======================
 nosotros = head("Nosotros | VANPROSEG", "Conoce a VANPROSEG: seguridad privada con base en el Estado de México. Vanguardia, protección y seguridad.", "nosotros") + \
-  phero("Nosotros", "Quiénes somos", 'Una nueva <span class="soft">generación</span> de seguridad', "VANPROSEG nace para ofrecer seguridad privada seria, cercana y moderna, con personal preparado y procesos claros.", buttons=False, img=("equipo","Equipo de VANPROSEG")) + f"""
+  phero("Nosotros", "Quiénes somos", 'Una nueva <span class="soft">generación</span> de seguridad', "VANPROSEG nace para ofrecer seguridad privada seria, cercana y moderna, con personal preparado y procesos claros.", buttons=False, img=("nosotros","Escolta de VANPROSEG junto a una camioneta")) + f"""
 <section class="sec alt">
   <div class="wrap">
-    <div class="grid-3" data-stagger="120">
-      <div class="col rv"><span class="mono">Misión</span><h3>Dar tranquilidad</h3><p>Soluciones integrales de seguridad con personal confiable, capacitado y supervisado.</p></div>
-      <div class="col rv"><span class="mono">Visión</span><h3>Ser referencia</h3><p>La empresa de seguridad privada de referencia en México por la calidad de su gente.</p></div>
-      <div class="col rv"><span class="mono">Compromiso</span><h3>Cumplir siempre</h3><p>Operar conforme a la normativa vigente, con procesos documentados y transparentes.</p></div>
-    </div>
-  </div>
-</section>
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-head"><span class="tag rv">Valores</span><h2 class="display d-lg rv">Lo que significa <span class="soft">el nombre</span></h2></div>
-    <div class="jobs">
-      <div class="job rv"><div><h3>Vanguardia</h3><span class="mono">Tecnología, métodos y capacitación actualizados</span></div></div>
-      <div class="job rv"><div><h3>Protección</h3><span class="mono">Cuidamos lo tuyo como si fuera propio</span></div></div>
-      <div class="job rv"><div><h3>Seguridad</h3><span class="mono">Procesos claros, supervisión y confidencialidad</span></div></div>
-    </div>
+    <div class="sec-head split"><div><span class="tag rv">Quiénes somos</span><h2 class="display d-md rv" style="margin-top:16px">Lo que nos mueve</h2></div><p class="rv">Somos una empresa nueva con gente de experiencia. Trabajamos con procesos claros y supervisión real.</p></div>
+    {cards([("target","Misión","<p>Dar tranquilidad con personal confiable, capacitado y supervisado.</p>"),("trending","Visión","<p>Ser la empresa de seguridad privada de referencia en México por la calidad de su gente.</p>"),("award","Compromiso","<p>Operar conforme a la normativa vigente, con procesos documentados y transparentes.</p>")])}
+    <h3 class="mini-h rv">Lo que significa el nombre</h3>
+    {cards([("star","Vanguardia","<p>Tecnología, métodos y capacitación actualizados.</p>"),("shield","Protección","<p>Cuidamos lo tuyo como si fuera propio.</p>"),("lock","Seguridad","<p>Procesos claros, supervisión y confidencialidad.</p>")], "cards3 values")}
   </div>
 </section>
 """ + cta_band() + TAIL
@@ -401,38 +383,26 @@ reclut = head("Trabaja con nosotros | VANPROSEG", "Vacantes de guardia, escolta 
         extra=f'<div class="btn-row rv" style="--d:220ms">{btn("Postularme", "#postular", icon="send")}{wa_btn("Preguntar por WhatsApp")}</div>', img=("equipo","Equipo de VANPROSEG")) + f"""
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head split"><h2 class="display d-lg rv">Vacantes <span class="soft">abiertas</span></h2><p class="rv">Contratación en Estado de México y otras plazas del país.</p></div>
     <div class="vac-grid">
-    <div class="vac-media rv">{ph("vacantes", "Credencial de guardia de seguridad")}</div>
-    <div class="jobs">
+    <div class="vac-media rv">{ph("vacantes", "Aspirante llenando su solicitud de empleo")}</div>
+    <div>
+    <div class="sec-head" style="margin-bottom:18px"><h2 class="display d-md rv">Vacantes abiertas</h2><p class="rv">Contratación en Estado de México y otras plazas del país.</p></div>
+    <div class="jobs compact">
       <div class="job rv"><div><h3>Guardia de seguridad</h3><span class="mono">Turnos 12×12 y 24×24</span></div><span class="status">Contratando</span></div>
       <div class="job rv"><div><h3>Escolta</h3><span class="mono">Experiencia previa deseable</span></div><span class="status">Contratando</span></div>
       <div class="job rv"><div><h3>Custodio</h3><span class="mono">Disponibilidad para viajar</span></div><span class="status">Contratando</span></div>
       <div class="job rv"><div><h3>Supervisor</h3><span class="mono">Experiencia en coordinación</span></div><span class="status soon">Próximamente</span></div>
     </div>
     </div>
+    </div>
   </div>
 </section>
 <section class="sec alt">
   <div class="wrap">
-    <div class="sec-head"><span class="tag rv">Antes de postularte</span><h2 class="display d-md rv">Requisitos, documentos y beneficios</h2></div>
-    <div class="grid-3" data-stagger="120">
-      <div class="col rv"><span class="mono">Lista A</span><h3>Requisitos</h3><ul>{li(["Mayor de 18 años","Secundaria terminada (preparatoria deseable)","Sin antecedentes penales","Buena condición física","Disponibilidad de horario","Aprobar evaluaciones de confianza"])}</ul></div>
-      <div class="col rv"><span class="mono">Lista B</span><h3>Documentos</h3><ul>{li(["INE vigente","CURP y RFC","Acta de nacimiento","Comprobante de domicilio","Número de Seguro Social","Comprobante de estudios","Carta de no antecedentes penales","2 cartas de recomendación"])}</ul></div>
-      <div class="col rv"><span class="mono">Lista C</span><h3>Te ofrecemos</h3><ul>{li(["Sueldo competitivo y pago puntual","Prestaciones de ley desde el primer día","Capacitación pagada","Uniforme y equipo","Crecimiento a supervisor","Ambiente de respeto y disciplina"])}</ul></div>
-    </div>
-    <p class="mono" style="margin-top:30px;color:var(--fg-muted)">Información provisional, sujeta a cada vacante.</p>
-  </div>
-</section>
-<section class="sec">
-  <div class="wrap protocol-wrap">
-    <div class="sticky"><span class="tag rv">Proceso</span><h2 class="display d-lg rv" style="margin:20px 0">Así es tu <span class="soft">contratación</span></h2></div>
-    <div class="protocol"><div class="rail"><i></i></div>
-      <div class="phase"><span class="node">01</span><div><span class="mono">Paso 1</span><h3>Postulación</h3><p>Envía tus datos por el formulario o por WhatsApp.</p></div></div>
-      <div class="phase"><span class="node">02</span><div><span class="mono">Paso 2</span><h3>Entrevista</h3><p>Te llamamos para agendar una entrevista.</p></div></div>
-      <div class="phase"><span class="node">03</span><div><span class="mono">Paso 3</span><h3>Evaluaciones</h3><p>Exámenes de confianza y revisión de documentos.</p></div></div>
-      <div class="phase"><span class="node">04</span><div><span class="mono">Paso 4</span><h3>Alta</h3><p>Curso de inducción, uniforme y asignación de servicio.</p></div></div>
-    </div>
+    <div class="sec-head split"><div><span class="tag rv">Antes de postularte</span><h2 class="display d-md rv" style="margin-top:16px">Requisitos, documentos y beneficios</h2></div><p class="rv">Información provisional, sujeta a cada vacante.</p></div>
+    {cards([("clipboard","Requisitos","<ul>"+li(["Mayor de 18 años","Secundaria terminada","Sin antecedentes penales","Buena condición física","Disponibilidad de horario","Aprobar evaluaciones de confianza"])+"</ul>"),("file","Documentos","<ul>"+li(["INE vigente","CURP y RFC","Acta de nacimiento","Comprobante de domicilio","Número de Seguro Social","Comprobante de estudios","Carta de no antecedentes penales","2 cartas de recomendación"])+"</ul>"),("wallet","Te ofrecemos","<ul>"+li(["Sueldo competitivo y pago puntual","Prestaciones de ley desde el primer día","Capacitación pagada","Uniforme y equipo","Crecimiento a supervisor"])+"</ul>")])}
+    <h3 class="mini-h rv">Así es tu contratación</h3>
+    {steps([("Postulación","Envía tus datos por el formulario o por WhatsApp."),("Entrevista","Te llamamos para agendar una entrevista."),("Evaluaciones","Exámenes de confianza y revisión de documentos."),("Alta","Curso de inducción, uniforme y asignación de servicio.")])}
   </div>
 </section>
 <section class="sec alt" id="postular">
@@ -484,19 +454,29 @@ reclut = head("Trabaja con nosotros | VANPROSEG", "Vacantes de guardia, escolta 
 write("reclutamiento.html", reclut)
 
 # ======================= CONTACTO =======================
+CONTACT_CARD = """<div class="panel contact-card">
+  <span class="tag">Canales directos</span>
+  <div class="channels">
+  <a class="channel" data-tel href="#"><span class="ic"><i data-icon="phone"></i></span><span><span class="mono">Central telefónica</span><strong data-text="telefono"></strong></span><span class="arr"><i data-icon="arrow"></i></span></a>
+  <a class="channel" data-wa-link href="#"><span class="ic"><i data-icon="whatsapp"></i></span><span><span class="mono">WhatsApp</span><strong>Respuesta rápida</strong></span><span class="arr"><i data-icon="arrow"></i></span></a>
+  <a class="channel" data-mail href="#"><span class="ic"><i data-icon="mail"></i></span><span><span class="mono">Correo</span><strong data-text="correo"></strong></span><span class="arr"><i data-icon="arrow"></i></span></a>
+  <div class="channel"><span class="ic"><i data-icon="pin"></i></span><span><span class="mono">Base de operaciones</span><strong data-text="direccion"></strong></span><span></span></div>
+  <div class="channel"><span class="ic"><i data-icon="clock"></i></span><span><span class="mono">Horario</span><strong data-text="horario"></strong></span><span></span></div>
+  </div>
+</div>"""
 contacto = head("Contacto y cotización | VANPROSEG", "Solicita una cotización de seguridad privada con VANPROSEG por teléfono, WhatsApp o formulario.", "contacto") + \
-  phero("Contacto", "Central VANPROSEG", 'Hablemos de <span class="soft">tu seguridad</span>', "Elige el canal que prefieras. Respondemos rápido y sin compromiso.", buttons=False) + f"""
-<section class="sec" id="cotizar">
+  phero("Contacto", "Central VANPROSEG", 'Hablemos de <span class="soft">tu seguridad</span>', "Si es urgente, llama o escríbenos por WhatsApp. Para una propuesta formal, usa el formulario de abajo.", buttons=False, media_html=CONTACT_CARD) + f"""
+<section class="sec alt" id="cotizar">
   <div class="wrap quote">
     <div>
-      <span class="tag rv">Canales directos</span>
-      <h2 class="display d-md rv" style="margin:18px 0 16px">Si es urgente, <span class="soft">llama</span></h2>
-      <p class="rv">Para una propuesta formal usa el formulario: llega a la central con todos los datos.</p>
-      <div class="rv">{channels()}</div>
-      <div class="channels rv" style="margin-top:0;border-top:0">
-        <div class="channel"><span class="ic"><i data-icon="pin"></i></span><span><span class="mono">Base de operaciones</span><strong data-text="direccion"></strong></span><span></span></div>
-        <div class="channel"><span class="ic"><i data-icon="clock"></i></span><span><span class="mono">Horario</span><strong data-text="horario"></strong></span><span></span></div>
-      </div>
+      <span class="tag rv">Cotización</span>
+      <h2 class="display d-md rv" style="margin:14px 0 10px">Pide tu propuesta</h2>
+      <p class="rv">Sin compromiso. Así funciona:</p>
+      <ul class="next-list rv">
+        <li><i data-icon="clock"></i><span><b>Respuesta en menos de 24 horas</b>Te contactamos para entender lo que necesitas.</span></li>
+        <li><i data-icon="eye"></i><span><b>Diagnóstico</b>Revisamos tu lugar o ruta, en persona o por llamada.</span></li>
+        <li><i data-icon="file"></i><span><b>Propuesta por escrito</b>Elementos, horarios, equipo y costo.</span></li>
+      </ul>
     </div>
     {quote_form()}
   </div>
