@@ -41,7 +41,7 @@ MAPA
   assets/img/mapa-mx.svg es un mapa de puntos de México generado a partir de
   Natural Earth (dominio público). Las rutas y ciudades están en index.html.
 
-IMÁGENES DE EJEMPLO
-Las ilustraciones con la etiqueta "Foto de ejemplo" están en assets/img/ph/
-(guardias, escoltas, custodia, equipo y vacantes .svg). Cuando lleguen las fotos
-reales se reemplazan y se quita la etiqueta. Tamaño recomendado: 1600 × 1100 px, horizontal.
+IMÁGENES
+Las fotos están en assets/img/fotos/ (guardias, escoltas, custodia, equipo y vacantes .jpg),
+de 1600 px de ancho. Para cambiar una, reemplaza el archivo con el mismo nombre.
+Son imágenes generadas con IA: conviene sustituirlas por fotos reales del equipo cuando existan.

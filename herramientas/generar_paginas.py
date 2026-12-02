@@ -54,7 +54,8 @@ def faq(items):
         for i, (q, a) in enumerate(items)) + "</div>"
 
 def ph(name, alt, cls=""):
-    return f'<figure class="ph {cls}"><img src="assets/img/ph/{name}.svg" alt="{alt}" loading="lazy" width="1200" height="800"><figcaption>Foto de ejemplo</figcaption></figure>'
+    lazy = '' if name == "equipo" and "tall" in cls else ' loading="lazy"'
+    return f'<figure class="ph {cls}"><img src="assets/img/fotos/{name}.jpg" alt="{alt}"{lazy} width="1600" height="1000"></figure>'
 
 def phero(crumb, tag, title, lead, buttons=True, extra="", img=None):
     b = f'<div class="btn-row rv" style="--d:220ms">{btn("Solicitar cotización", icon="clipboard")}{wa_btn()}</div>' if buttons else ""
