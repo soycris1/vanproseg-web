@@ -1,0 +1,47 @@
+VANPROSEG · Página web (versión 3, local)
+
+CÓMO VERLA
+  Abre index.html con doble clic (Chrome, Safari o Edge). No necesita internet,
+  aunque con internet se cargan las tipografías oficiales.
+
+CAMBIAR TELÉFONO, WHATSAPP Y CORREO
+  Edita assets/js/config.js. Se actualizan en toda la web.
+  WhatsApp va con formato 521 + 10 dígitos, sin espacios (ej. 5215512345678).
+
+CAMBIAR COLORES
+  Al inicio de assets/css/styles.css (bloque :root).
+
+CAMBIAR LOGO
+  Reemplaza assets/img/logo.png (encabezado) y logo-white.png (pie de página).
+
+PÁGINAS
+  index.html            Inicio
+  servicios.html        Servicios (resumen)
+  guardias.html         Guardias de seguridad
+  escoltas.html         Escoltas
+  custodios.html        Custodia de mercancía
+  nosotros.html         Nosotros
+  reclutamiento.html    Vacantes, requisitos y postulación
+  contacto.html         Contacto y cotización
+  aviso-de-privacidad.html  (texto modelo, revisar con abogado)
+
+FORMULARIOS
+  Cotización y postulación arman un mensaje con los datos y lo envían por
+  WhatsApp o correo. No requieren servidor.
+
+TEXTOS Y CIFRAS
+  Todo es provisional (cifras de cobertura, requisitos, regiones) hasta tener
+  la información real del cliente.
+
+TIPOGRAFÍAS
+  Manrope (títulos) e IBM Plex Sans (texto).
+  Se cargan de Google Fonts y son gratuitas para uso comercial.
+
+MAPA
+  assets/img/mapa-mx.svg es un mapa de puntos de México generado a partir de
+  Natural Earth (dominio público). Las rutas y ciudades están en index.html.
+
+IMÁGENES DE EJEMPLO
+Las ilustraciones con la etiqueta "Foto de ejemplo" están en assets/img/ph/
+(guardias, escoltas, custodia, equipo y vacantes .svg). Cuando lleguen las fotos
+reales se reemplazan y se quita la etiqueta. Tamaño recomendado: 1600 × 1100 px, horizontal.
