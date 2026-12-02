@@ -54,7 +54,7 @@ def faq(items):
         for i, (q, a) in enumerate(items)) + "</div>"
 
 def ph(name, alt, cls=""):
-    lazy = '' if name == "equipo" and "tall" in cls else ' loading="lazy"'
+    lazy = '' if "tall" in cls else ' loading="lazy"'
     return f'<figure class="ph {cls}"><img src="assets/img/fotos/{name}.jpg" alt="{alt}"{lazy} width="1600" height="1000"></figure>'
 
 def phero(crumb, tag, title, lead, buttons=True, extra="", img=None):
@@ -186,7 +186,7 @@ index = head("VANPROSEG | Seguridad privada: guardias, escoltas y custodia",
         <div class="btn-row rv" style="--d:380ms">{btn("Solicitar cotización", icon="clipboard")}{wa_btn()}</div>
       </div>
       <div class="hero-media rv" style="--d:250ms">
-        {ph("equipo", "Equipo de guardias de VANPROSEG", "tall")}
+        {ph("inicio", "Escolta de VANPROSEG en la entrada de un edificio corporativo", "tall")}
         <div class="hero-badge"><i data-icon="shield-check"></i><div><b>Personal evaluado</b><small>Supervisión 24/7</small></div></div>
       </div>
     </div>
