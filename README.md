@@ -8,3 +8,5 @@ Sitio estático (HTML, CSS y JS, sin dependencias). Para verlo, abre `index.html
 - `LEEME.txt`: notas para revisar el borrador.
 
 Estado: borrador para revisión del cliente. Los datos de contacto y el aviso de privacidad son provisionales.
+
+Mientras sea borrador, las páginas llevan `<meta name="robots" content="noindex, nofollow">` para que Google no las indexe. Hay que quitarlo al lanzar.
