@@ -22,7 +22,7 @@ def head(title, desc, page, wa=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/styles.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="{page}"{wa_attr}>
@@ -32,8 +32,8 @@ def head(title, desc, page, wa=None):
 
 TAIL = """</main>
 <footer id="site-footer"></footer>
-<script src="assets/js/config.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/config.js?v=5"></script>
+<script src="assets/js/main.js?v=5"></script>
 </body>
 </html>
 """
